@@ -1,14 +1,17 @@
 const express = require("express");
 const router = express.Router();
 const Groq = require("groq-sdk");
+const authenticate = require("../middleware/auth");
 
 const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY
 });
 
-router.post("/generate", async (req, res) => {
+router.post("/generate", authenticate, async (req, res) => {
   try {
-    const { type, occasion, user, itemDetails } = req.body;
+    const { type, occasion, itemDetails } = req.body || {};
+    if (!type || !occasion) return res.status(400).json({ message: "Request type and occasion are required" });
+    const user = req.user;
 
     const isCompleteLook = type === "Complete the look";
 
@@ -131,17 +134,19 @@ Every searchQuery must include occasion, gender, India, and budget phrase from e
 Output must be practical, realistic, and wearable.
 `;
 
+    if (!process.env.GROQ_API_KEY) return res.status(503).json({ message: "Styling service is not configured" });
     const completion = await groq.chat.completions.create({
       model: "llama-3.1-8b-instant",
       messages: [{ role: "user", content: prompt }]
     });
 
     const text = completion.choices[0].message.content;
-    const json = JSON.parse(text);
+    const json = JSON.parse(text.replace(/^\s*\u0060\u0060\u0060(?:json)?\s*/i, "").replace(/\s*\u0060\u0060\u0060\s*$/, ""));
 
     res.json(json);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error("Style generation failed:", err.message);
+    res.status(502).json({ message: "Unable to generate a style right now. Please try again." });
   }
 });
 
