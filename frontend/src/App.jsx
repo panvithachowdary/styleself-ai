@@ -11,7 +11,7 @@ import CompleteLook from "./pages/CompleteLook";
 import Saved from "./pages/Saved";
 import Profile from "./pages/Profile";
 
-const isLoggedIn = localStorage.getItem("token");
+const isLoggedIn = Boolean(localStorage.getItem("token"));
 
 function App() {
   return (
@@ -41,7 +41,7 @@ function App() {
         />
 <Route path="/saved" element={isLoggedIn ? <Saved /> : <Login />} />
 <Route path="/" element={<Home />} />
-<Route path="/profile" element={<Profile />} />
+<Route path="/profile" element={isLoggedIn ? <Profile /> : <Login />} />
       </Routes>
     </BrowserRouter>
   );

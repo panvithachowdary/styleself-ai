@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../api";
 import "../App.css";
 
 function Login() {
@@ -16,7 +16,7 @@ function Login() {
     e.preventDefault();
 
     try {
-      const res = await axios.post("https://styleself-backend.onrender.com/api/auth/login", form);
+      const res = await api.post("https://styleself-backend.onrender.com/api/auth/login", form);
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
       window.location.href = "/dashboard";

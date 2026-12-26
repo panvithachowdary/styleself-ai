@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../api";
 import "../App.css";
 
 const ProductCard = ({ item }) => {
@@ -9,7 +9,7 @@ const ProductCard = ({ item }) => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await axios.get(
+        const res = await api.get(
           "https://styleself-backend.onrender.com/api/shopping/search",
           {
             params: { q: item.searchQuery }
@@ -84,7 +84,7 @@ function CompleteLook() {
     setResult(null);
 
     try {
-      const res = await axios.post(
+      const res = await api.post(
         "https://styleself-backend.onrender.com/api/style/generate",
         {
           type: "Complete the look",
