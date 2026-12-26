@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import "../App.css";
 
 function Saved() {
@@ -8,7 +8,7 @@ function Saved() {
 
   useEffect(() => {
     const fetchSaved = async () => {
-      const res = await axios.get(`https://styleself-backend.onrender.com/api/saved/${user._id}`);
+      const res = await api.get(`https://styleself-backend.onrender.com/api/saved/${user._id}`);
       setData(res.data);
     };
 
@@ -31,7 +31,7 @@ function Saved() {
       <button
         className="delete-btn"
         onClick={async () => {
-          await axios.delete(
+          await api.delete(
             `https://styleself-backend.onrender.com/api/saved/${outfit._id}`
           );
 
