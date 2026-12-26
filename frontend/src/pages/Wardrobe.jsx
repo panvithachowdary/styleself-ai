@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 import "../App.css";
 
 function Wardrobe() {
@@ -12,7 +12,7 @@ function Wardrobe() {
   const API = "https://styleself-backend.onrender.com";
 
   const loadWardrobe = async () => {
-    const res = await axios.get(`${API}/api/wardrobe/${user._id}`);
+    const res = await api.get(`${API}/api/wardrobe/${user._id}`);
     setItems(res.data);
   };
 
@@ -52,7 +52,7 @@ function Wardrobe() {
       occasion: form.get("occasion"),
     };
 
-    await axios.post(`${API}/api/wardrobe/add`, newItem);
+    await api.post(`${API}/api/wardrobe/add`, newItem);
 
     e.target.reset();
     loadWardrobe();
