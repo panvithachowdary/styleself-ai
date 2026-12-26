@@ -36,3 +36,21 @@ test("rate limiter blocks requests after the configured threshold", async () => 
   assert.equal(nextCalls, 1);
   assert.equal(second.statusCode, 429);
 });
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const authenticate = require("../middleware/auth");
+
+test("authentication middleware rejects requests without a bearer token", async () => {
+  const req = { headers: {} };
+  const res = {
+    statusCode: 200,
+    status(code) { this.statusCode = code; return this; },
+    json(body) { this.body = body; return this; }
+  };
+  let nextCalled = false;
+  await authenticate(req, res, () => { nextCalled = true; });
+  assert.equal(res.statusCode, 401);
+  assert.equal(res.body.message, "Authentication required");
+  assert.equal(nextCalled, false);
+});
