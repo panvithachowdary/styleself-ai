@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../api";
 import "../App.css";
 
 function BuyOutfit() {
@@ -22,7 +22,7 @@ function BuyOutfit() {
     const cleanBudget = `under ${budget}`;
 
     try {
-      const styleRes = await axios.post(
+      const styleRes = await api.post(
         "https://styleself-backend.onrender.com/api/style/generate",
         {
           type: "Buy a new outfit",
@@ -34,7 +34,7 @@ function BuyOutfit() {
 
       const productsWithImages = await Promise.all(
         styleRes.data.products.map(async (item) => {
-          const shopRes = await axios.get(
+          const shopRes = await api.get(
             "https://styleself-backend.onrender.com/api/shopping/search",
             {
               params: {
